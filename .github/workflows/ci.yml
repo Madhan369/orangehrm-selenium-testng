@@ -1,0 +1,67 @@
+name: OrangeHRM Automation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: TestNG suite XML file to execute
+        required: true
+        default: smoke-suite.xml
+        type: choice
+        options:
+          - smoke-suite.xml
+          - regression-suite.xml
+          - testng.xml
+      browser:
+        description: Target browser for CI run
+        required: true
+        default: chrome
+        type: choice
+        options:
+          - chrome
+          - firefox
+          - edge
+
+jobs:
+  test-execution:
+    name: Run Selenium TestNG Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      - name: Execute TestNG suite
+        env:
+          SUITE_XML: ${{ inputs.suite || 'smoke-suite.xml' }}
+          TARGET_BROWSER: ${{ inputs.browser || 'chrome' }}
+        run: >
+          mvn -B test
+          -DsuiteXmlFile=src/test/resources/${SUITE_XML}
+          -Dbrowser=${TARGET_BROWSER}
+          -Dheadless=true
+
+      - name: Upload Test Reports, Logs & Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orangehrm-test-artifacts-${{ github.run_number }}
+          path: |
+            Reports/
+            Screenshots/
+            target/logs/
+            target/surefire-reports/
+          if-no-files-found: ignore
+          retention-days: 14
+

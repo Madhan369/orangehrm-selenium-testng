@@ -30,6 +30,9 @@ public abstract class BaseTest {
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
     private static final DriverEventListener DRIVER_EVENT_LISTENER = new DriverEventListener();
     private static final Object DRIVER_INIT_LOCK = new Object();
+    private static final String[] CHROMIUM_HEADLESS_ARGS = {
+            "--headless=new", "--window-size=1920,1080", "--no-sandbox", "--disable-dev-shm-usage"
+    };
     private static final java.util.logging.Logger CDP_LOGGER =
             java.util.logging.Logger.getLogger("org.openqa.selenium.devtools.CdpVersionFinder");
     private static final java.util.logging.Logger CHROMIUM_DRIVER_LOGGER =
@@ -100,7 +103,7 @@ public abstract class BaseTest {
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
                 if (isHeadless) {
-                    edgeOptions.addArguments("--headless=new", "--window-size=1920,1080");
+                    edgeOptions.addArguments(CHROMIUM_HEADLESS_ARGS);
                 }
                 return new EdgeDriver(edgeOptions);
             case "chrome":
@@ -108,7 +111,7 @@ public abstract class BaseTest {
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.addArguments("--disable-notifications", "--disable-popup-blocking");
                 if (isHeadless) {
-                    chromeOptions.addArguments("--headless=new", "--window-size=1920,1080");
+                    chromeOptions.addArguments(CHROMIUM_HEADLESS_ARGS);
                 } else {
                     chromeOptions.addArguments("--start-maximized");
                 }

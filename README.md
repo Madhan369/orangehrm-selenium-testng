@@ -1,5 +1,6 @@
 # OrangeHRM Selenium TestNG Automation Framework
 
+[![CI](https://github.com/Madhan369/orangehrm-selenium-testng/actions/workflows/ci.yml/badge.svg)](https://github.com/Madhan369/orangehrm-selenium-testng/actions/workflows/ci.yml)
 [![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk&logoColor=white)](https://adoptium.net/)
 [![Selenium](https://img.shields.io/badge/Selenium-4.54.0-43B02A?logo=selenium&logoColor=white)](https://www.selenium.dev/)
 [![TestNG](https://img.shields.io/badge/TestNG-7.10.2-red)](https://testng.org/)
@@ -31,6 +32,7 @@ A production-grade, thread-safe Test Automation Framework for **OrangeHRM** buil
 - **Data-Driven Testing:** Covers both TestNG `@DataProvider` and external UTF-8 CSV parsing via OpenCSV (`CsvUtils` with filesystem and classpath fallback).
 - **Expanded Suite Coverage & Cleanup (23 Test Executions):** `smoke-suite.xml` and `regression-suite.xml` cover Login, Logout, Dashboard Widgets & Quick Launch, PIM Employee Search, Non-Existent Search & Reset, Add Employee + ID Search + Cleanup, Add Employee & Add User Required-Field Validation, Admin Duplicate Username Validation, Admin Module Access, System User Search & Create/Delete Lifecycle (with employee cleanup), Leave List & My Leave Navigation, Recruitment Candidate Create/Search/Delete Lifecycle, My Info Profile & Tabs, Directory Search & Reset, Buzz Post Create & Delete Cleanup, `@DataProvider` Login, and CSV Data-Driven Login.
 - **Centralized Configuration:** Managed in `src/test/resources/config.properties` with full CLI override support (`-D...`).
+- **GitHub Actions CI/CD:** Automated headless Chrome runs via `.github/workflows/ci.yml` on pushes/PRs (plus manual dispatch for Smoke, Regression, or Full suites) with `Reports/`, `Screenshots/`, and logs uploaded as build artifacts.
 
 ---
 
@@ -38,6 +40,7 @@ A production-grade, thread-safe Test Automation Framework for **OrangeHRM** buil
 
 ```text
 orangehrm-selenium-testng/
+├── .github/workflows/ci.yml               # GitHub Actions CI pipeline
 ├── pom.xml
 ├── src/
 │   ├── main/java/com/orangehrm/
