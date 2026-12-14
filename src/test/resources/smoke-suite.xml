@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OrangeHRM Smoke Test Suite" verbose="2" parallel="classes" thread-count="2">
+    <listeners>
+        <listener class-name="com.orangehrm.listeners.TestListener" />
+        <listener class-name="com.orangehrm.listeners.AnnotationTransformer" />
+    </listeners>
+    <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke" />
+            </run>
+        </groups>
+        <classes>
+            <class name="com.orangehrm.tests.LoginTest" />
+            <class name="com.orangehrm.tests.LogoutTest" />
+            <class name="com.orangehrm.tests.DashboardTest" />
+            <class name="com.orangehrm.tests.SearchEmployeeTest" />
+        </classes>
+    </test>
+</suite>
