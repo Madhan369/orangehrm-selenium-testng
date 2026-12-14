@@ -19,8 +19,10 @@ public class RecruitmentPage extends BasePage {
 
     private final By candidateNameInput = By.xpath("//label[normalize-space()='Candidate Name']/ancestor::div[contains(@class,'oxd-input-group')]//input");
     private final By searchButton = By.xpath("//button[@type='submit' and normalize-space()='Search']");
+    private final By resetButton = By.xpath("//button[normalize-space()='Reset']");
     private final By tableContainer = By.className("oxd-table");
     private final By tableCards = By.className("oxd-table-card");
+    private final By recordsFoundText = By.xpath("//span[contains(@class,'oxd-text') and contains(.,'Record')]");
 
     public RecruitmentPage(WebDriver driver) {
         super(driver);
@@ -61,16 +63,62 @@ public class RecruitmentPage extends BasePage {
                 + firstName + "') and contains(.,'" + lastName + "')]");
         selectAutocompleteOption(candidateNameInput, firstName, candidateOption);
         click(searchButton);
-        waitForSpinnerToDisappear();
-        waitForVisibility(tableContainer);
+        waitForCandidatesResults();
     }
 
     public int getRecordCount() {
+        waitForCandidatesResults();
         return getTableRecordCount(tableContainer, tableCards);
+    }
+
+    public String getRecordsFoundMessage() {
+        waitForCandidatesResults();
+        return getText(recordsFoundText);
     }
 
     public void deleteFirstRecord() {
         deleteFirstTableRecord();
+    }
+
+    public void clickSave() {
+        click(saveButton);
+    }
+
+    public String getFirstNameError() {
+        return getFieldErrorMessageByName("firstName");
+    }
+
+    public String getLastNameError() {
+        return getFieldErrorMessageByName("lastName");
+    }
+
+    public void enterEmail(String email) {
+        type(emailInput, email);
+    }
+
+    public String waitForEmailError(String expectedError) {
+        return waitForFieldErrorTextByLabel("Email", expectedError);
+    }
+
+    public void filterByStatus(String status) {
+        selectCustomDropdown("Status", status);
+        click(searchButton);
+        waitForCandidatesResults();
+    }
+
+    public String getSelectedStatus() {
+        return getSelectedDropdownText("Status");
+    }
+
+    public void clickReset() {
+        click(resetButton);
+        waitForCandidatesResults();
+    }
+
+    private void waitForCandidatesResults() {
+        waitForSpinnerToDisappear();
+        waitForVisibility(tableContainer);
+        waitForVisibility(recordsFoundText);
     }
 
     public boolean waitForZeroRecords() {

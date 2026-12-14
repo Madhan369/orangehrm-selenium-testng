@@ -59,8 +59,6 @@ public class AddEmployeePage extends BasePage {
     }
 
     public String getFieldErrorMessage(String inputName) {
-        By fieldError = By.xpath("//input[@name='" + inputName
-                + "']/ancestor::div[contains(@class,'oxd-input-group')]//span[contains(@class,'oxd-input-field-error-message')]");
-        return getText(fieldError);
+        return getFieldErrorMessageByName(inputName);
     }
 }

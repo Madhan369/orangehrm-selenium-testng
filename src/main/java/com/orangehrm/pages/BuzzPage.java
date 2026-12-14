@@ -15,6 +15,9 @@ public class BuzzPage extends BasePage {
     private final By postBodyInsideCard = By.cssSelector(".orangehrm-buzz-post-body-text");
     private final By postOptionsButtonInsideCard = By.xpath(".//button[.//i[contains(@class,'bi-three-dots')]]");
     private final By deletePostOption = By.xpath("//li[contains(@class,'orangehrm-buzz-post-header-config-item') and normalize-space()='Delete Post']");
+    private final By editPostOption = By.xpath("//li[contains(@class,'orangehrm-buzz-post-header-config-item') and normalize-space()='Edit Post']");
+    private final By editPostTextarea = By.xpath("//div[contains(@class,'oxd-dialog-sheet')]//textarea[contains(@class,'oxd-buzz-post-input')]");
+    private final By editPostSubmitButton = By.xpath("//div[contains(@class,'oxd-dialog-sheet')]//button[@type='submit' and normalize-space()='Post']");
     private final By successToast = By.className("oxd-toast");
 
     public BuzzPage(WebDriver driver) {
@@ -51,9 +54,26 @@ public class BuzzPage extends BasePage {
     }
 
     /**
+     * Edit an existing Buzz feed post matching currentMessage and save updatedMessage.
+     */
+    public void editPost(String currentMessage, String updatedMessage) {
+        openPostMenuOption(currentMessage, editPostOption);
+        type(editPostTextarea, updatedMessage);
+        click(editPostSubmitButton);
+        waitForSpinnerToDisappear();
+        waitForInvisibility(successToast);
+    }
+
+    /**
      * Delete the Buzz feed post whose body matches the expected message.
      */
     public void deletePost(String expectedMessage) {
+        openPostMenuOption(expectedMessage, deletePostOption);
+        confirmDelete();
+        waitForInvisibility(successToast);
+    }
+
+    private void openPostMenuOption(String expectedMessage, By menuOptionLocator) {
         waitForSpinnerToDisappear();
         // Match post body in Java so apostrophes or quotes in Faker text never break XPath
         WebElement optionsButton = wait.until(d -> d.findElements(postCards).stream()
@@ -63,9 +83,7 @@ public class BuzzPage extends BasePage {
                 .map(card -> card.findElement(postOptionsButtonInsideCard))
                 .orElse(null));
         click(optionsButton);
-        click(deletePostOption);
-        confirmDelete();
-        waitForInvisibility(successToast);
+        click(menuOptionLocator);
     }
 
     public boolean isPostRemovedFromFeed(String expectedMessage) {

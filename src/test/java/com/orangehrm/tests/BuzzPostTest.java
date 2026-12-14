@@ -21,11 +21,7 @@ public class BuzzPostTest extends BaseTest {
         // Verify Buzz Newsfeed section is visible
         Assert.assertTrue(buzzPage.isBuzzNewsfeedVisible(), "Buzz Newsfeed section should be visible");
 
-        // Generate dynamic Faker post content or fallback to config
-        String postMessage = ConfigReader.isDynamicTestDataEnabled()
-                ? TestDataGenerator.getBuzzPostMessage()
-                : ConfigReader.getBuzzPostMessage();
-
+        String postMessage = resolveBuzzMessage();
         Reporter.log("Posting message to Buzz feed: " + postMessage, true);
         buzzPage.createPost(postMessage);
 
@@ -37,5 +33,38 @@ public class BuzzPostTest extends BaseTest {
         buzzPage.deletePost(postMessage);
         Assert.assertTrue(buzzPage.isPostRemovedFromFeed(postMessage),
                 "Deleted post '" + postMessage + "' should no longer appear in Buzz feed");
+    }
+
+    @Test(testName = "Buzz - Edit & Delete Post", groups = {"regression"}, description = "Verify full Buzz post CRUD lifecycle (Create, Edit, Verify, Delete)")
+    public void testEditAndDeleteBuzzPost() {
+        DashboardPage dashboardPage = loginAsDefaultUser();
+
+        BuzzPage buzzPage = dashboardPage.navigateToBuzz();
+        Assert.assertTrue(buzzPage.isBuzzNewsfeedVisible(), "Buzz Newsfeed section should be visible");
+
+        String initialMessage = resolveBuzzMessage();
+        String updatedMessage = ConfigReader.isDynamicTestDataEnabled()
+                ? TestDataGenerator.getBuzzPostMessage()
+                : "Updated Buzz post content";
+
+        buzzPage.createPost(initialMessage);
+        Assert.assertTrue(buzzPage.isPostPresentInFeed(initialMessage),
+                "Initial post should be visible in Buzz feed");
+
+        buzzPage.editPost(initialMessage, updatedMessage);
+        Assert.assertTrue(buzzPage.isPostPresentInFeed(updatedMessage),
+                "Updated post text should be visible in Buzz feed after editing");
+        Assert.assertTrue(buzzPage.isPostRemovedFromFeed(initialMessage),
+                "Original post text should be replaced after editing");
+
+        buzzPage.deletePost(updatedMessage);
+        Assert.assertTrue(buzzPage.isPostRemovedFromFeed(updatedMessage),
+                "Edited post should no longer appear in Buzz feed after deletion");
+    }
+
+    private String resolveBuzzMessage() {
+        return ConfigReader.isDynamicTestDataEnabled()
+                ? TestDataGenerator.getBuzzPostMessage()
+                : ConfigReader.getBuzzPostMessage();
     }
 }

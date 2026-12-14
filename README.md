@@ -30,7 +30,7 @@ A production-grade, thread-safe Test Automation Framework for **OrangeHRM** buil
 - **Automatic Retry Analyzer:** `RetryAnalyzer` and `AnnotationTransformer` automatically retry transient failures and clean up retried attempts from the final Extent report.
 - **Dynamic Test Data:** DataFaker generates randomized, collision-free employee names, 6-digit employee IDs, compliant system user credentials, and Buzz posts.
 - **Data-Driven Testing:** Covers both TestNG `@DataProvider` and external UTF-8 CSV parsing via OpenCSV (`CsvUtils` with filesystem and classpath fallback).
-- **Expanded Suite Coverage & Cleanup (23 Test Executions):** `smoke-suite.xml` and `regression-suite.xml` cover Login, Logout, Dashboard Widgets & Quick Launch, PIM Employee Search, Non-Existent Search & Reset, Add Employee + ID Search + Cleanup, Add Employee & Add User Required-Field Validation, Admin Duplicate Username Validation, Admin Module Access, System User Search & Create/Delete Lifecycle (with employee cleanup), Leave List & My Leave Navigation, Recruitment Candidate Create/Search/Delete Lifecycle, My Info Profile & Tabs, Directory Search & Reset, Buzz Post Create & Delete Cleanup, `@DataProvider` Login, and CSV Data-Driven Login.
+- **Expanded Suite Coverage & Cleanup (26 Test Executions):** `smoke-suite.xml` and `regression-suite.xml` cover Login, Logout, Dashboard Widgets & Quick Launch, PIM Employee Search, Non-Existent Search & Reset, Add Employee + ID Search + Cleanup, Add Employee & Add User Required-Field Validation, Admin Duplicate Username Validation, Admin Module Access, System User Search & Create/Delete Lifecycle (with employee cleanup), Leave List & My Leave Navigation, Recruitment Candidate Create/Search/Delete Lifecycle, Candidate Validation, Status Filter & Reset, My Info Profile & Tabs, Directory Search & Reset, Buzz Post Create/Edit/Delete CRUD Lifecycle, `@DataProvider` Login, and CSV Data-Driven Login.
 - **Centralized Configuration:** Managed in `src/test/resources/config.properties` with full CLI override support (`-D...`).
 - **GitHub Actions CI/CD:** Automated headless Chrome runs via `.github/workflows/ci.yml` on pushes/PRs (plus manual dispatch for Smoke, Regression, or Full suites) with `Reports/`, `Screenshots/`, and logs uploaded as build artifacts.
 
@@ -63,7 +63,7 @@ orangehrm-selenium-testng/
 │       │   │   ├── DriverEventListener.java
 │       │   │   ├── RetryAnalyzer.java
 │       │   │   └── AnnotationTransformer.java
-│       │   ├── tests/                     # BaseTest + 12 TestNG test classes (23 executions)
+│       │   ├── tests/                     # BaseTest + 12 TestNG test classes (26 executions)
 │       │   │   ├── BaseTest.java
 │       │   │   ├── LoginTest.java / LogoutTest.java / DashboardTest.java
 │       │   │   ├── AdminModuleTest.java / SearchEmployeeTest.java / AddEmployeeTest.java
@@ -77,7 +77,7 @@ orangehrm-selenium-testng/
 │       └── resources/
 │           ├── config.properties          # Environment, browser, wait & report config
 │           ├── log4j2.xml                 # Log4j2 console & file appenders
-│           ├── testng.xml                 # Default parallel suite (23 executions)
+│           ├── testng.xml                 # Default parallel suite (26 executions)
 │           ├── smoke-suite.xml            # Smoke test suite
 │           ├── regression-suite.xml       # Regression test suite
 │           └── testdata/loginData.csv     # External CSV credentials dataset
@@ -92,7 +92,7 @@ orangehrm-selenium-testng/
 git clone https://github.com/Madhan369/orangehrm-selenium-testng.git
 cd orangehrm-selenium-testng
 
-# 1. Run all tests (Default Suite - 23 executions, parallel classes)
+# 1. Run all tests (Default Suite - 26 executions, parallel classes)
 mvn clean test
 
 # 2. Run Smoke Suite

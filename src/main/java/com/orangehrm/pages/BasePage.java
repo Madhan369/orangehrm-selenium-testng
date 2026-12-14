@@ -150,6 +150,12 @@ public abstract class BasePage {
         click(optionLocator);
     }
 
+    protected String getSelectedDropdownText(String labelText) {
+        By dropdownValue = By.xpath("//label[normalize-space()='" + labelText
+                + "']/ancestor::div[contains(@class,'oxd-input-group')]//div[contains(@class,'oxd-select-text-input')]");
+        return getText(dropdownValue);
+    }
+
     protected void selectAutocompleteOption(By inputLocator, String text) {
         selectAutocompleteOption(inputLocator, text, autocompleteOption);
     }
@@ -174,6 +180,12 @@ public abstract class BasePage {
         return findElements(fieldErrorMessages).stream()
                 .map(el -> el.getText().trim())
                 .toList();
+    }
+
+    protected String getFieldErrorMessageByName(String inputName) {
+        By fieldError = By.xpath("//input[@name='" + inputName
+                + "']/ancestor::div[contains(@class,'oxd-input-group')]//span[contains(@class,'oxd-input-field-error-message')]");
+        return getText(fieldError);
     }
 
     protected String waitForFieldErrorTextByLabel(String labelText, String expectedText) {
