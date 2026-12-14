@@ -86,7 +86,7 @@ orangehrm-selenium-testng/
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/orangehrm-selenium-testng.git
+git clone https://github.com/Madhan369/orangehrm-selenium-testng.git
 cd orangehrm-selenium-testng
 
 # 1. Run all tests (Default Suite - 23 executions, parallel classes)
